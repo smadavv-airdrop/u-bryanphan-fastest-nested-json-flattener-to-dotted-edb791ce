@@ -66,6 +66,8 @@ function walk(obj: Record<string, unknown>, node: PathNode): void {
 }
 
 const inName = readdirSync(inDir)[0];
+// The case id names the input <id>.in and the output <id>.out.
+const outName = inName.endsWith('.in') ? inName.slice(0, -3) + '.out' : inName + '.out';
 const rows = JSON.parse(readFileSync(join(inDir, inName), 'utf8')) as unknown[];
 
 // Pass 1: flatten every row into (provisional column, cell text) pairs held in
@@ -143,4 +145,4 @@ for (let r = 0; r < rows.length; r++) {
   pieces[np++] = '\n';
 }
 
-writeFileSync(join(outDir, inName), pieces.join(''));
+writeFileSync(join(outDir, outName), pieces.join(''));
